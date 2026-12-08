@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPORFORMANCE — 4-Tak Engine & Tuning Calculator</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button type="button" id="top-home-btn" class="brand-btn" aria-label="Kembali ke beranda PPORFORMANCE">
+        <span class="brand-text">
+          <strong>PPORFORMANCE</strong>
+          <small>4-TAK ENGINE LAB</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" id="open-notes-btn" class="btn-chip">CATATAN BENGKEL</button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- MENU VIEW -->
+      <section id="menu-view" class="view-section">
+        <div class="hero-card">
+          <span class="badge-pill">PPORFORMANCE • 4-STROKE TOOLS</span>
+          <h1>Kalkulator Performa &amp; Spek Mesin 4-Tak</h1>
+          <p>
+            Pilih modul kalkulator untuk simulasi potensi HP, volume CC, durasi noken as, rasio kompresi, injektor, knalpot, hingga top speed dan final gear.
+          </p>
+
+          <div class="toolbar-row">
+            <input
+              type="search"
+              id="module-search"
+              class="search-input"
+              placeholder="Cari kalkulator (misal: potensi hp, kompresi, klep, gear)..."
+              autocomplete="off"
+            />
+            <span id="menu-count" class="count-pill">0 Tools Ready</span>
+          </div>
+
+          <div id="category-pills" class="category-pills" role="tablist" aria-label="Filter kategori kalkulator">
+            <button type="button" class="cat-pill active" data-cat="all">Semua</button>
+            <button type="button" class="cat-pill" data-cat="drive">Performa &amp; Drive</button>
+            <button type="button" class="cat-pill" data-cat="blok">Blok &amp; Piston</button>
+            <button type="button" class="cat-pill" data-cat="head">Head &amp; Cam</button>
+            <button type="button" class="cat-pill" data-cat="fuel">Fuel, Intake &amp; Exhaust</button>
+          </div>
+        </div>
+
+        <div id="module-list" class="bento-grid"></div>
+      </section>
+
+      <!-- CALCULATOR VIEW -->
+      <section id="calc-view" class="view-section hidden">
+        <div class="calc-nav-row">
+          <button type="button" id="back-btn" class="btn-ghost">← KEMBALI</button>
+          <button type="button" id="home-btn" class="btn-ghost">MENU UTAMA</button>
+        </div>
+
+        <div class="calc-card">
+          <span id="calc-cat-badge" class="badge-pill">CALCULATOR</span>
+          <h2 id="calc-title">Judul Kalkulator</h2>
+          <p id="calc-desc" class="calc-desc">Deskripsi kalkulator.</p>
+
+          <div id="calc-body"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      PPORFORMANCE • Khusus mesin 4-tak. Selalu ukur ulang part fisik sebelum bubut atau pasang.
+    </footer>
+  </div>
+
+  <!-- WORKSHOP NOTES DRAWER -->
+  <div id="notes-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="notes-drawer" class="notes-drawer hidden" aria-label="Catatan Bengkel">
+    <div class="drawer-header">
+      <div>
+        <strong>CATATAN BENGKEL</strong>
+        <p>Tersimpan otomatis di browser (LocalStorage)</p>
+      </div>
+      <button type="button" id="close-notes-btn" class="btn-ghost" aria-label="Tutup catatan">TUTUP</button>
+    </div>
+
+    <textarea
+      id="workshop-notes"
+      class="notes-textarea"
+      placeholder="Tulis catatan bore, stroke, lift cam, ukuran klep, jetting/AFR, atau setelan gir..."
+    ></textarea>
+
+    <div class="drawer-actions">
+      <button type="button" id="copy-notes-btn" class="btn-neon">COPY CATATAN</button>
+      <button type="button" id="clear-notes-btn" class="btn-ghost">HAPUS</button>
+    </div>
+  </aside>
+
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
